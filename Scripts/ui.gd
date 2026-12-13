@@ -1,0 +1,118 @@
+extends CanvasLayer
+
+@onready var cards : Array[Card] = $Cards.cards
+@onready var line_edit := $LineEdit
+@onready var guess_1 := $Guesses/Guess1
+@onready var guess_2 := $Guesses/Guess2
+@onready var guess_3 := $Guesses/Guess3
+@onready var guess_4 := $Guesses/Guess4
+@onready var guess_5 := $Guesses/Guess5
+@onready var guess_6 := $Guesses/Guess6
+@onready var item_list := $ItemList
+@onready var game_over_text := $GameOverText
+@onready var reset_button := $ResetButton
+@onready var category_scene := preload("res://Scenes/category.tscn")
+var guesses = 0
+var answer: Card
+var selected = 0
+
+func _ready() -> void:
+	game_over_text.text = ""
+	answer = cards.pick_random()
+	cards.sort_custom(
+	func(a: Card, b: Card) -> bool:
+		return a.card_name < b.card_name
+	)
+	item_list.visible = false
+
+func _on_line_edit_text_submitted(new_text: String):
+	for card in cards:
+		if card.card_name.to_lower() == new_text.to_lower():
+			for i in range(7):
+				var category = category_scene.instantiate()
+				if (guesses == 0):
+					guess_1.add_child(category)
+				elif (guesses == 1):
+					guess_2.add_child(category)
+				elif (guesses == 2):
+					guess_3.add_child(category)
+				elif (guesses == 3):
+					guess_4.add_child(category)
+				elif (guesses == 4):
+					guess_5.add_child(category)
+				elif (guesses == 5):
+					guess_6.add_child(category)
+				category.evaluate(card, answer, i)
+			line_edit.text = ""
+			item_list.clear()
+			item_list.visible = false
+			guesses += 1
+			if guesses >= 6 or card.card_name == answer.card_name:
+				line_edit.editable = false
+				line_edit.release_focus()
+				if (card.card_name == answer.card_name):
+					game_over_text.text = "you win"
+				else:
+					game_over_text.text = "you suck"
+			return
+	if item_list.item_count > 0:
+		line_edit.text = item_list.get_item_text(selected)
+		line_edit.caret_column = line_edit.text.length()
+
+func _on_line_edit_text_changed(new_text: String) -> void:
+	item_list.clear()
+	item_list.visible = false
+	if new_text.is_empty():
+		return
+	for card in cards:
+		if card.card_name.to_lower().begins_with(new_text.to_lower()):
+			item_list.add_item(card.card_name, card.image)
+	for card in cards:
+		if !card.card_name.to_lower().begins_with(new_text.to_lower()) and card.card_name.to_lower().contains(new_text.to_lower()):
+			item_list.add_item(card.card_name, card.image)
+	item_list.fixed_icon_size = Vector2i(48, 48)
+	item_list.custom_minimum_size.y = min(item_list.item_count, 4) * 60
+	item_list.visible = item_list.item_count > 0
+	if item_list.item_count > 0:
+		selected = 0
+		item_list.select(0)
+
+func _on_item_list_item_clicked(index: int, at_position: Vector2, mouse_button_index: int) -> void:
+	if mouse_button_index != MOUSE_BUTTON_LEFT:
+		return
+	line_edit.text = item_list.get_item_text(index)
+	line_edit.caret_column = line_edit.text.length()
+	item_list.visible = false
+	line_edit.grab_focus()
+
+func _on_item_list_item_activated(index: int) -> void:
+	_on_line_edit_text_submitted(item_list.get_item_text(index))
+	
+func _input(event):
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if !line_edit.get_global_rect().has_point(event.position) and !item_list.get_global_rect().has_point(event.position):
+			line_edit.release_focus()
+			item_list.visible = false
+		else:
+			item_list.visible = item_list.item_count > 0
+	if !line_edit.has_focus() or item_list.item_count == 0:
+		return
+	if event.is_action_pressed("ui_down"):
+		selected = (selected + 1) % item_list.item_count
+		item_list.select(selected)
+		item_list.ensure_current_is_visible()
+		get_viewport().set_input_as_handled()
+	if event.is_action_pressed("ui_up"):
+		selected = (selected - 1 + item_list.item_count) % item_list.item_count
+		item_list.select(selected)
+		item_list.ensure_current_is_visible()
+		get_viewport().set_input_as_handled()
+	if event.is_action_pressed("ui_focus_next"):
+		_on_line_edit_text_submitted(item_list.get_item_text(selected))
+	if event.is_action_pressed("ui_cancel"):
+		item_list.visible = false
+		line_edit.release_focus()
+
+func _on_reset_button_pressed() -> void:
+	get_tree().reload_current_scene()
+	_ready()

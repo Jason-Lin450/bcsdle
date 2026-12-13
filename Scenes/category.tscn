@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://16ta8818wcy4"]
+
+[ext_resource type="Script" uid="uid://qbmupjf5kmaq" path="res://Scripts/category.gd" id="1_5ara2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11r14"]
+bg_color = Color(0.3372549, 0.13333334, 0.87058824, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.671062, 0.61829185, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 10
+
+[node name="Category" type="Control" unique_id=424300771]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5ara2")
+
+[node name="CategoryPanel" type="Panel" parent="." unique_id=1085450072]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_11r14")
+
+[node name="Icons" type="HBoxContainer" parent="CategoryPanel" unique_id=1375322559]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -20.0
+offset_right = 64.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="CategoryText" type="Label" parent="CategoryPanel" unique_id=1909678608]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -24.5
+offset_right = 64.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.67058825, 0.61960787, 1, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
