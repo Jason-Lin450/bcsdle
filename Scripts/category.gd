@@ -19,8 +19,8 @@ func evaluate(card: Card, answer: Card, i: int):
 		image.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
 		icons.add_child(image)
 	elif (i == 1):
-		custom_minimum_size = Vector2(112, 64)
-		category_panel.custom_minimum_size = Vector2(112, 64)
+		custom_minimum_size = Vector2(96, 64)
+		category_panel.custom_minimum_size = Vector2(96, 64)
 		if (card.card_pack == Card.CardPack.CLASSIC):
 			image.texture = load("res://Assets/Icons/30px-BCS_pack_icon_Classic.png")
 		elif (card.card_pack == Card.CardPack.LEAD_STORM):
@@ -34,8 +34,8 @@ func evaluate(card: Card, answer: Card, i: int):
 		else:
 			style.bg_color = Color8(120 ,124, 127)
 	elif (i == 2):
-		custom_minimum_size = Vector2(112, 64)
-		category_panel.custom_minimum_size = Vector2(112, 64)
+		custom_minimum_size = Vector2(96, 64)
+		category_panel.custom_minimum_size = Vector2(96, 64)
 		if (card.token == Card.Token.PRIMARY):
 			image.texture = load("res://Assets/Icons/BCS_token_Primary_Monkey.png")
 		elif (card.token == Card.Token.MILITARY):
@@ -65,8 +65,8 @@ func evaluate(card: Card, answer: Card, i: int):
 		else:
 			style.bg_color = Color8(120 ,124, 127)
 	elif (i == 3):
-		custom_minimum_size = Vector2(112, 64)
-		category_panel.custom_minimum_size = Vector2(112, 64)
+		custom_minimum_size = Vector2(96, 64)
+		category_panel.custom_minimum_size = Vector2(96, 64)
 		if (card.rarity == Card.Rarity.COMMON):
 			image.texture = load("res://Assets/Icons/common.png")
 		elif (card.rarity == Card.Rarity.UNCOMMON):
@@ -93,8 +93,8 @@ func evaluate(card: Card, answer: Card, i: int):
 		else:
 			style.bg_color = Color8(120 ,124, 127)
 	elif (i == 5):
-		custom_minimum_size = Vector2(160, 64)
-		category_panel.custom_minimum_size = Vector2(160, 64)
+		custom_minimum_size = Vector2(208, 64)
+		category_panel.custom_minimum_size = Vector2(208, 64)
 		var label
 		var x_offset = 0
 		var y_offset = 0
@@ -122,6 +122,7 @@ func evaluate(card: Card, answer: Card, i: int):
 			label.add_theme_constant_override("shadow_offset_y", 1)
 			image.add_child(label)
 			icons.add_child(image)
+			
 		if !is_nan(card.ammo):
 			label = Label.new()
 			image = TextureRect.new()
@@ -139,6 +140,7 @@ func evaluate(card: Card, answer: Card, i: int):
 			label.add_theme_constant_override("shadow_offset_y", 1)
 			image.add_child(label)
 			icons.add_child(image)
+			
 		if !is_nan(card.delay):
 			label = Label.new()
 			image = TextureRect.new()
@@ -158,12 +160,29 @@ func evaluate(card: Card, answer: Card, i: int):
 			label.add_theme_constant_override("shadow_offset_y", 1)
 			image.add_child(label)
 			icons.add_child(image)
-		if card.type == Card.Type.POWER:
-			category_text.add_theme_font_size_override("font_size", 48)
-			category_text.text = "N/A"
-		if (floats_match(card.attack, answer.attack) and floats_match(card.ammo, answer.ammo) and floats_match(card.delay, answer.delay)):
+			
+		label = Label.new()
+		image = TextureRect.new()
+		if (card.cost_type == Card.CostType.GOLD):
+			image.texture = load("res://Assets/Icons/178px-BCS_CoinIcon.png")
+		else:
+			image.texture = load("res://Assets/Icons/BCS_BloontoniumIcon.png")
+		label.text = str(card.charges)
+		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		image.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
+		label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		label.add_theme_font_size_override("font_size", 26)
+		label.offset_top += -4
+		label.add_theme_color_override("font_shadow_color", Color.BLACK)
+		label.add_theme_constant_override("shadow_offset_x", 1)
+		label.add_theme_constant_override("shadow_offset_y", 1)
+		image.add_child(label)
+		icons.add_child(image)
+		if (floats_match(card.attack, answer.attack) and floats_match(card.ammo, answer.ammo) and floats_match(card.delay, answer.delay) and card.charges == answer.charges):
 			style.bg_color = Color8(108, 169, 101)
-		elif (card.attack == answer.attack or card.ammo == answer.ammo or card.delay == answer.delay):
+		elif (card.attack == answer.attack or card.ammo == answer.ammo or card.delay == answer.delay or card.charges == answer.charges):
 			style.bg_color = Color8(200, 182, 83)
 		else:
 			style.bg_color = Color8(120 ,124, 127)

@@ -1222,7 +1222,7 @@ var cards: Array[Card] = [
 	Card.new(
 		"Camo Regrow Ceramic Bloon", 
 		Card.Type.BLOON, 
-		Card.CardPack.CLASSIC, 
+		Card.CardPack.CAMO_STORM, 
 		Card.Token.ADVANCED_BLOON, 
 		Card.Tribe.NONE, 
 		Card.Rarity.SUPER_RARE, 
@@ -1236,7 +1236,7 @@ var cards: Array[Card] = [
 	Card.new(
 		"Camo Regrow Rainbow Bloon", 
 		Card.Type.BLOON, 
-		Card.CardPack.CLASSIC, 
+		Card.CardPack.CAMO_STORM, 
 		Card.Token.ADVANCED_BLOON, 
 		Card.Tribe.NONE, 
 		Card.Rarity.RARE, 
@@ -1406,7 +1406,7 @@ var cards: Array[Card] = [
 		4, 90, 1, NAN, 2, 1.0,
 		preload("res://Assets/Cards/150px-BCS_DoubleGreenBloon_CardArt.png")),
 	Card.new(
-		"Doulbe Lead Bloon", 
+		"Double Lead Bloon", 
 		Card.Type.BLOON, 
 		Card.CardPack.LEAD_STORM, 
 		Card.Token.BASIC_BLOON, 
@@ -2634,7 +2634,7 @@ var cards: Array[Card] = [
 		"Ghost Monkey", 
 		Card.Type.POWER, 
 		Card.CardPack.CAMO_STORM, 
-		Card.Token.BASIC_BLOON, 
+		Card.Token.BASIC_POWER, 
 		Card.Tribe.NONE, 
 		Card.Rarity.RARE, 
 		Card.CostType.GOLD, 

@@ -54,6 +54,22 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_de83b"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.3372549, 0.13333334, 0.87058824, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.67058825, 0.61960787, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="CanvasLayer" type="CanvasLayer" unique_id=904721984]
 script = ExtResource("1_jxero")
 
@@ -152,7 +168,7 @@ vertical_alignment = 1
 metadata/_edit_lock_ = true
 
 [node name="Cat1" type="Panel" parent="CategoryTitles" unique_id=740941671]
-custom_minimum_size = Vector2(112, 32)
+custom_minimum_size = Vector2(96, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qdvrb")
 metadata/_edit_lock_ = true
@@ -180,7 +196,7 @@ vertical_alignment = 1
 metadata/_edit_lock_ = true
 
 [node name="Cat2" type="Panel" parent="CategoryTitles" unique_id=217492726]
-custom_minimum_size = Vector2(112, 32)
+custom_minimum_size = Vector2(96, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qdvrb")
 metadata/_edit_lock_ = true
@@ -208,7 +224,7 @@ vertical_alignment = 1
 metadata/_edit_lock_ = true
 
 [node name="Cat3" type="Panel" parent="CategoryTitles" unique_id=351118745]
-custom_minimum_size = Vector2(112, 32)
+custom_minimum_size = Vector2(96, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qdvrb")
 metadata/_edit_lock_ = true
@@ -264,7 +280,7 @@ vertical_alignment = 1
 metadata/_edit_lock_ = true
 
 [node name="Cat5" type="Panel" parent="CategoryTitles" unique_id=1160585236]
-custom_minimum_size = Vector2(160, 32)
+custom_minimum_size = Vector2(208, 32)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qdvrb")
 metadata/_edit_lock_ = true
@@ -381,11 +397,11 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_2246s")
 metadata/_edit_lock_ = true
 
 [node name="GameOverText" type="Label" parent="." unique_id=1473545826]
-offset_left = 64.0
-offset_top = 32.0
-offset_right = 256.0
-offset_bottom = 96.0
-theme_override_font_sizes/font_size = 32
+offset_left = 24.0
+offset_top = 64.0
+offset_right = 216.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 24
 metadata/_edit_lock_ = true
 
 [node name="ResetButton" type="Button" parent="." unique_id=777195772]
@@ -393,16 +409,16 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -104.0
-offset_top = 24.0
+offset_top = 232.0
 offset_right = -24.0
-offset_bottom = 103.0
+offset_bottom = 311.0
 grow_horizontal = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_qk2o7")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_nf4gj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nf4gj")
 metadata/_edit_lock_ = true
 
-[node name="Label" type="Label" parent="ResetButton" unique_id=1365173017]
+[node name="Reset" type="Label" parent="ResetButton" unique_id=1365173017]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -422,9 +438,117 @@ theme_override_font_sizes/font_size = 20
 text = "Reset"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_lock_ = true
 
+[node name="SubmitButton" type="Button" parent="." unique_id=1467365488]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -104.0
+offset_top = 128.0
+offset_right = -24.0
+offset_bottom = 207.0
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_qk2o7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_nf4gj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nf4gj")
+metadata/_edit_lock_ = true
+
+[node name="Submit" type="Label" parent="SubmitButton" unique_id=920339252]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -39.5
+offset_right = 40.0
+offset_bottom = 39.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Submit"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HelpButton" type="Button" parent="." unique_id=917785282]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -104.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 103.0
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_qk2o7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_nf4gj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nf4gj")
+metadata/_edit_lock_ = true
+
+[node name="Help" type="Label" parent="HelpButton" unique_id=1459086820]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -39.5
+offset_right = 40.0
+offset_bottom = 39.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Help"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="HelpText" type="Label" parent="." unique_id=1959820665]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -511.0
+offset_top = -296.0
+offset_right = 511.0
+offset_bottom = 344.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_de83b")
+text = "You get 6 tries to guess a random BCS card
+
+Gray means nothing matches with the answer
+
+Yellow means at least 1 thing matches with the answer
+      -Yellow token means the type is correct (Monkey/Bloon/Power)
+      -Monkey ATK can match with Bloon Health (ex: 90 ATK Sniper and 90 Health Green)
+      -Cost Types (Gold/Bloontonium) are not matched and are just visual
+
+Green means everything matches with the answer
+
+The grayed out coin/bloontonium icon is charges
+
+Token Cards are not included
+
+Good luck or something"
+metadata/_edit_lock_ = true
+
+[connection signal="focus_entered" from="LineEdit" to="." method="_on_line_edit_focus_entered"]
 [connection signal="text_changed" from="LineEdit" to="." method="_on_line_edit_text_changed"]
 [connection signal="text_submitted" from="LineEdit" to="." method="_on_line_edit_text_submitted"]
 [connection signal="item_activated" from="ItemList" to="." method="_on_item_list_item_activated"]
 [connection signal="item_clicked" from="ItemList" to="." method="_on_item_list_item_clicked"]
 [connection signal="pressed" from="ResetButton" to="." method="_on_reset_button_pressed"]
+[connection signal="pressed" from="SubmitButton" to="." method="_on_submit_button_pressed"]
+[connection signal="pressed" from="HelpButton" to="." method="_on_help_button_pressed"]
