@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://xke31gxdsa06" path="res://Scripts/ui.gd" id="1_jxero"]
 [ext_resource type="Script" uid="uid://dibsqcl4yxeme" path="res://Scripts/cards.gd" id="2_qdvrb"]
+[ext_resource type="Script" uid="uid://c0ytrfw5c0xfj" path="res://Scenes/token_cards.gd" id="3_nf4gj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdvrb"]
 bg_color = Color(0.3372549, 0.13333334, 0.87058824, 1)
@@ -75,6 +76,9 @@ script = ExtResource("1_jxero")
 
 [node name="Cards" type="Node" parent="." unique_id=1418428299]
 script = ExtResource("2_qdvrb")
+
+[node name="TokenCards" type="Node" parent="." unique_id=468077045]
+script = ExtResource("3_nf4gj")
 
 [node name="Title" type="Panel" parent="." unique_id=380633634]
 custom_minimum_size = Vector2(600, 48)
@@ -544,6 +548,42 @@ Token Cards are not included
 Good luck or something"
 metadata/_edit_lock_ = true
 
+[node name="ResetPlusButton" type="Button" parent="." unique_id=1686846654]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -104.0
+offset_top = 336.0
+offset_right = -24.0
+offset_bottom = 415.0
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_qk2o7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_nf4gj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nf4gj")
+metadata/_edit_lock_ = true
+
+[node name="Reset+" type="Label" parent="ResetPlusButton" unique_id=1201866120]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -39.5
+offset_right = 40.0
+offset_bottom = 39.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Reset+"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
 [connection signal="focus_entered" from="LineEdit" to="." method="_on_line_edit_focus_entered"]
 [connection signal="text_changed" from="LineEdit" to="." method="_on_line_edit_text_changed"]
 [connection signal="text_submitted" from="LineEdit" to="." method="_on_line_edit_text_submitted"]
@@ -551,4 +591,6 @@ metadata/_edit_lock_ = true
 [connection signal="item_clicked" from="ItemList" to="." method="_on_item_list_item_clicked"]
 [connection signal="pressed" from="ResetButton" to="." method="_on_reset_button_pressed"]
 [connection signal="pressed" from="SubmitButton" to="." method="_on_submit_button_pressed"]
+[connection signal="focus_entered" from="HelpButton" to="." method="_on_help_button_focus_entered"]
 [connection signal="pressed" from="HelpButton" to="." method="_on_help_button_pressed"]
+[connection signal="pressed" from="ResetPlusButton" to="." method="_on_reset_plus_button_pressed"]

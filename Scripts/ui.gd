@@ -1,6 +1,7 @@
 extends CanvasLayer
 
-@onready var cards : Array[Card] = $Cards.cards
+@onready var normal_cards : Array[Card] = $Cards.cards
+@onready var token_cards : Array[Card] = $TokenCards.token_cards
 @onready var line_edit := $LineEdit
 @onready var guess_1 := $Guesses/Guess1
 @onready var guess_2 := $Guesses/Guess2
@@ -15,16 +16,35 @@ extends CanvasLayer
 @onready var help_text := $HelpText
 @onready var category_scene := preload("res://Scenes/category.tscn")
 var guesses = 0
+var cards: Array[Card]
 var answer: Card
 var selected = 0
+var hold_timer = 0.0
+var repeat_delay = 0.3
+var repeat_rate = 0.08
 
 func _ready() -> void:
+	_reset(normal_cards)
+
+func _reset(card_list: Array[Card]):
+	guesses = 0
+	line_edit.text = ""
+	line_edit.editable = true
 	game_over_text.text = ""
+
+	for guess_row in [guess_1, guess_2, guess_3, guess_4, guess_5, guess_6]:
+		for child in guess_row.get_children():
+			child.queue_free()
+
+	cards = card_list
 	answer = cards.pick_random()
+
 	cards.sort_custom(
-	func(a: Card, b: Card) -> bool:
-		return a.card_name < b.card_name
+		func(a: Card, b: Card) -> bool:
+			return a.card_name < b.card_name
 	)
+
+	item_list.clear()
 	item_list.visible = false
 	help_text.visible = false
 
@@ -70,9 +90,13 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 	if new_text.is_empty():
 		return
 	for card in cards:
+		if (item_list.item_count >= 10):
+			break
 		if card.card_name.to_lower().begins_with(new_text.to_lower()):
 			item_list.add_item(card.card_name, card.image)
 	for card in cards:
+		if (item_list.item_count >= 10):
+			break
 		if !card.card_name.to_lower().begins_with(new_text.to_lower()) and card.card_name.to_lower().contains(new_text.to_lower()):
 			item_list.add_item(card.card_name, card.image)
 	item_list.fixed_icon_size = Vector2i(48, 48)
@@ -87,25 +111,44 @@ func _on_item_list_item_clicked(index: int, at_position: Vector2, mouse_button_i
 		return
 	line_edit.text = item_list.get_item_text(index)
 	line_edit.caret_column = line_edit.text.length()
-	item_list.visible = false
 	line_edit.grab_focus()
 
 func _on_item_list_item_activated(index: int) -> void:
 	_on_line_edit_text_submitted(item_list.get_item_text(index))
-	
+
+func _process(delta):
+	if !line_edit.has_focus() or item_list.item_count == 0:
+		return
+	if Input.is_action_pressed("ui_down"):
+		hold_timer -= delta
+		if hold_timer <= 0:
+			selected = (selected + 1) % item_list.item_count
+			item_list.select(selected)
+			item_list.ensure_current_is_visible()
+			hold_timer = repeat_rate
+	elif Input.is_action_pressed("ui_up"):
+		hold_timer -= delta
+		if hold_timer <= 0:
+			selected = (selected - 1 + item_list.item_count) % item_list.item_count
+			item_list.select(selected)
+			item_list.ensure_current_is_visible()
+			hold_timer = repeat_rate
+	else:
+		hold_timer = repeat_delay
+
 func _input(event):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if !line_edit.get_global_rect().has_point(event.position) \
-		and !item_list.get_global_rect().has_point(event.position) \
-		and !help_text.get_global_rect().has_point(event.position) \
-		and !help_button.get_global_rect().has_point(event.position):
+		if !(line_edit.get_global_rect().has_point(event.position) and line_edit.visible) \
+		and !(item_list.get_global_rect().has_point(event.position) and item_list.visible) \
+		and !(help_text.get_global_rect().has_point(event.position) and help_text.visible) \
+		and !(help_button.get_global_rect().has_point(event.position) and help_button.visible):
 			line_edit.release_focus()
 			item_list.visible = false
 			help_text.visible = false
 			if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
 				DisplayServer.virtual_keyboard_hide()
 		else:
-			item_list.visible = item_list.item_count > 0
+			item_list.visible = item_list.item_count > 0 and !help_button.has_focus()
 	if !line_edit.has_focus() or item_list.item_count == 0:
 		return
 	if event.is_action_pressed("ui_down"):
@@ -127,8 +170,10 @@ func _input(event):
 			DisplayServer.virtual_keyboard_hide()
 
 func _on_reset_button_pressed() -> void:
-	get_tree().reload_current_scene()
-	_ready()
+	_reset(normal_cards)
+
+func _on_reset_plus_button_pressed() -> void:
+	_reset(normal_cards + token_cards)
 
 func _on_line_edit_focus_entered() -> void:
 	if line_edit.editable and DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
@@ -139,3 +184,6 @@ func _on_submit_button_pressed() -> void:
 
 func _on_help_button_pressed() -> void:
 	help_text.visible = !help_text.visible
+
+func _on_help_button_focus_entered() -> void:
+	item_list.visible = false

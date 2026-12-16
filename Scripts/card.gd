@@ -8,7 +8,8 @@ enum Type {
 enum CardPack {
 	CLASSIC,
 	LEAD_STORM,
-	CAMO_STORM
+	CAMO_STORM,
+	NONE
 }
 enum Token {
 	PRIMARY,
@@ -20,7 +21,8 @@ enum Token {
 	LARGE_BLOON,
 	BASIC_POWER,
 	ADVANCED_POWER,
-	EXOTIC_POWER
+	EXOTIC_POWER,
+	NONE
 }
 enum Tribe {
 	DART,
@@ -47,7 +49,8 @@ enum Rarity {
 	UNCOMMON,
 	RARE,
 	SUPER_RARE,
-	ULTRA_RARE
+	ULTRA_RARE,
+	NONE
 }
 enum CostType {
 	GOLD,
