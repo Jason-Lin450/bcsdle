@@ -9,6 +9,7 @@ extends CanvasLayer
 @onready var guess_4 := $Guesses/Guess4
 @onready var guess_5 := $Guesses/Guess5
 @onready var guess_6 := $Guesses/Guess6
+@onready var answer_reveal := $Guesses/AnswerReveal
 @onready var item_list := $ItemList
 @onready var game_over_text := $GameOverText
 @onready var reset_button := $ResetButton
@@ -32,7 +33,7 @@ func _reset(card_list: Array[Card]):
 	line_edit.editable = true
 	game_over_text.text = ""
 
-	for guess_row in [guess_1, guess_2, guess_3, guess_4, guess_5, guess_6]:
+	for guess_row in [guess_1, guess_2, guess_3, guess_4, guess_5, guess_6, answer_reveal]:
 		for child in guess_row.get_children():
 			child.queue_free()
 
@@ -76,8 +77,12 @@ func _on_line_edit_text_submitted(new_text: String):
 				if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
 					DisplayServer.virtual_keyboard_hide()
 				if (card.card_name == answer.card_name):
-					game_over_text.text = "you win"
+					game_over_text.text = "you winnnnnnnnnn"
 				else:
+					for i in range(7):
+						var category = category_scene.instantiate()
+						answer_reveal.add_child(category)
+						category.evaluate(answer, answer, i)
 					game_over_text.text = "answer: " + answer.card_name
 			return
 	if item_list.item_count > 0:
