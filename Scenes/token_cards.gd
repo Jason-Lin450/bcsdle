@@ -46,7 +46,7 @@ var token_cards: Array[Card] = [
 			Card.Keyword.UNDEAD,
 			Card.Keyword.MUST_POP
 		], 
-		1, 10, NAN, 1, 1, 6.0,
+		1, 10, 1, NAN, 1, 6.0,
 		preload("res://Assets/Cards/150px-BCS_BloonAmalgamation_CardArt.png")),
 	Card.new(
 		"Bomb", 
@@ -103,7 +103,7 @@ var token_cards: Array[Card] = [
 		[
 			Card.Keyword.ON_TURN_START
 		], 
-		1, 60, NAN, 3, 1, 3.0,
+		1, 60, 3, NAN, 1, 3.0,
 		preload("res://Assets/Cards/300px-BCS_RadBloon_CardArt.png")),
 	Card.new(
 		"Repercussions", 
@@ -127,7 +127,7 @@ var token_cards: Array[Card] = [
 		[
 			Card.Keyword.MUST_POP
 		], 
-		3, 60, NAN, 3, 1, 4.0,
+		3, 60, 3, NAN, 1, 4.0,
 		preload("res://Assets/Cards/300px-BCS_RockBloon_CardArt.png")),
 	Card.new(
 		"Sentinel Bloon", 
@@ -142,7 +142,7 @@ var token_cards: Array[Card] = [
 			Card.Keyword.ON_LEAK,
 			Card.Keyword.MUST_POP
 		], 
-		1, 40, NAN, 1, 1, 5.0,
+		1, 40, 1, NAN, 1, 5.0,
 		preload("res://Assets/Cards/300px-BCS_SentinelBloon_CardArt.png")),
 	Card.new(
 		"Transformed Monkey", 
@@ -156,7 +156,7 @@ var token_cards: Array[Card] = [
 			Card.Keyword.ON_ATTACK,
 			Card.Keyword.ACID_POOL
 		], 
-		3, 50, 1, 2, 1, 4.0,
+		3, 50, 2, 1, 1, 4.0,
 		preload("res://Assets/Cards/300px-BCS_TransformedMonkey_CardArt.png")),
 	Card.new(
 		"Wolf", 
@@ -189,7 +189,7 @@ var token_cards: Array[Card] = [
 		Card.Rarity.COMMON, 
 		Card.CostType.GOLD, 
 		[], 
-		4, 500, NAN, 4, 1, 1.0,
+		4, 500, 4, NAN, 1, 1.0,
 		preload("res://Assets/Cards/150px-BCS_UndeadMOAB_CardArt.png")),
 	Card.new(
 		"ZombieBloon.Name", 
@@ -200,5 +200,5 @@ var token_cards: Array[Card] = [
 		Card.Rarity.COMMON, 
 		Card.CostType.GOLD, 
 		[], 
-		2, 45, NAN, 1, 1, 1.0,
+		2, 45, 1, NAN, 1, 1.0,
 		preload("res://Assets/Cards/300px-BCS_UndeadBloon_CardArt.png"))]
