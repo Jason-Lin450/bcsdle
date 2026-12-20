@@ -52,8 +52,13 @@ func _reset(card_list: Array[Card]):
 func _on_line_edit_text_submitted(new_text: String):
 	for card in cards:
 		if card.card_name.to_lower() == new_text.to_lower():
+			line_edit.text = ""
+			item_list.clear()
+			item_list.visible = false
+			line_edit.editable = false
 			for i in range(7):
 				var category = category_scene.instantiate()
+				category.modulate.a = 0
 				if (guesses == 0):
 					guess_1.add_child(category)
 				elif (guesses == 1):
@@ -67,9 +72,11 @@ func _on_line_edit_text_submitted(new_text: String):
 				elif (guesses == 5):
 					guess_6.add_child(category)
 				category.evaluate(card, answer, i)
-			line_edit.text = ""
-			item_list.clear()
-			item_list.visible = false
+				var tween = create_tween().set_parallel(true)
+				tween.tween_property(category, "position:y", category.position.y, 0.19).from(category.position.y + 100)
+				tween.tween_property(category, "modulate:a", 1.0, 0.2)
+				await tween.finished
+			line_edit.editable = true
 			guesses += 1
 			if guesses >= 6 or card.card_name == answer.card_name:
 				line_edit.editable = false
@@ -81,8 +88,12 @@ func _on_line_edit_text_submitted(new_text: String):
 				else:
 					for i in range(7):
 						var category = category_scene.instantiate()
+						category.modulate.a = 0
 						answer_reveal.add_child(category)
 						category.evaluate(answer, answer, i)
+						var tween = create_tween().set_parallel(true)
+						tween.tween_property(category, "position:y", category.position.y, 0.19).from(category.position.y + 100)
+						tween.tween_property(category, "modulate:a", 1.0, 0.2)
 					game_over_text.text = "answer: " + answer.card_name
 			return
 	if item_list.item_count > 0:

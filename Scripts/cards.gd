@@ -2022,7 +2022,8 @@ var cards: Array[Card] = [
 		Card.Rarity.ULTRA_RARE, 
 		Card.CostType.GOLD, 
 		[
-			Card.Keyword.ON_DESTROYED
+			Card.Keyword.ON_DESTROYED,
+			Card.Keyword.UNIQUE
 		], 
 		2, 70, 2, NAN, 1, 3.0,
 		preload("res://Assets/Cards/150px-BCS_TheEternal_CardArt.png")),
@@ -2035,7 +2036,8 @@ var cards: Array[Card] = [
 		Card.Rarity.ULTRA_RARE, 
 		Card.CostType.GOLD, 
 		[
-			Card.Keyword.REGROW
+			Card.Keyword.REGROW,
+			Card.Keyword.UNIQUE
 		], 
 		16, 1500, 8, NAN, 1, 6.0,
 		preload("res://Assets/Cards/150px-BCS_TheRegenerator_CardArt.png")),
